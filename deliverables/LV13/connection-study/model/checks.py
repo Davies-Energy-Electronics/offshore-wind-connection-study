@@ -107,6 +107,9 @@ def main():
     out["hand"] = h
     h["dev_i_pct"] = abs(h["i_sec_hand_pct"] - h["i_sec_model_pct"]) / h["i_sec_model_pct"] * 100
     lines.append(f"HAND-1 open-ended 60 km circuit at 1.0 pu: Y_in formula gives {h['q_open_hand']:.3f} MVAr; pandapower on the same circuit alone gives {h['q_open_model']:.3f} MVAr; difference {h['dev_q_pct']:.4f} percent (tolerance {TOL['HAND']} percent). The simple V^2*omega*C*L figure is {h['q_open_simple_v2wc']:.2f} MVAr per circuit; two circuits {2*h['q_open_simple_v2wc']:.2f} MVAr.")
+    dev_written = abs(h["q_open_simple_v2wc"] - abs(h["q_open_model"])) / abs(h["q_open_model"]) * 100
+    h["dev_written_pct"] = dev_written
+    lines.append(f"HAND as written in criteria.json: V^2*omega*C*L {h['q_open_simple_v2wc']:.3f} MVAr against the model's {abs(h['q_open_model']):.3f} MVAr; difference {dev_written:.3f} percent (tolerance {TOL['HAND']} percent) -> {'PASS' if dev_written <= TOL['HAND'] else 'FAIL'}. HAND-1 above uses the model's own pi circuit, so it is not independent of the model.")
     lines.append(f"HAND-2 first array section in C1: 80 MW / (sqrt3 x {h['v_s1t1_kv']:.3f} kV) / 800 A = {h['i_sec_hand_pct']:.2f} percent; model loading {h['i_sec_model_pct']:.2f} percent; difference {h['dev_i_pct']:.3f} percent (tolerance {TOL['HAND']} percent; the hand figure ignores array charging and the loss between sections).")
     # first-order cause of the voltage rise: dV = Q x X in per unit on 100 MVA (hand estimate, no load flow)
     xg = (400.0 ** 2 / P.SCL_MVA) * P.GRID_XR / math.hypot(1, P.GRID_XR) / (400.0 ** 2 / P.BASE_MVA)

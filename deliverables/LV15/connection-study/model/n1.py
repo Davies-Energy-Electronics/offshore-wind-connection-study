@@ -6,6 +6,7 @@ from pathlib import Path
 
 import revc
 import build as B
+from run_cases import trafo_loading  # LV13: apparent power over nameplate, worst end
 
 warnings.filterwarnings("ignore")
 R = Path(__file__).resolve().parents[1] / "results"
@@ -33,7 +34,7 @@ def assess(net):
                 ex.append(("loading", l["name"], round(float(ld), 2)))
     for _, t in net.trafo.iterrows():
         if t["in_service"]:
-            ld = net.res_trafo.at[_, "loading_percent"]
+            ld = trafo_loading(net, _)  # apparent power over nameplate, the basis in LV13's criteria (LV-FIX, 4 Nov 2026)
             if ld > LIM["loading_percent"]["transformers"] + 1e-9:
                 ex.append(("loading", t["name"], round(float(ld), 2)))
     return ex
@@ -67,7 +68,7 @@ def summary(net):
                 pcc_pu=round(float(net.res_bus.vm_pu[net.bus.name == "PCC"].iloc[0]), 4),
                 export_a=round(float(i[n.str.startswith("EXP") & ok].max()), 1), array_first_a=round(float(i[n.str.match(r"A\d+_1$") & ok].max()), 1),
                 max_line_loading=round(float(net.res_line.loading_percent[ok & (n != "grid")].max()), 1),
-                max_trafo_loading=round(float(net.res_trafo.loading_percent[net.trafo.in_service].max()), 1),
+                max_trafo_loading=round(max(trafo_loading(net, k) for k in net.trafo.index[net.trafo.in_service]), 1),
                 vmax=round(float(net.res_bus.vm_pu.max()), 4), vmin=round(float(net.res_bus.vm_pu.min()), 4))
 
 

@@ -90,3 +90,14 @@ def test_revd_r1_pickup_rule_and_margin():
 
 def test_revd_fault_levels_hardly_move():
     assert CKD["FAULT-D"]["worst_change_pct"] < 2.0
+
+
+def test_transformer_loading_is_apparent_power_over_nameplate():
+    """LV-CHECK, 4 Nov 2026: the inherited rule is S over nameplate, not pandapower's current-based figure."""
+    import n1
+    case = next(c for c in revc.CASES if c["id"] == "C3")
+    net = n1.run(case, "O3", 0.5)
+    i = net.trafo.index[net.trafo.in_service][0]
+    s = max(math.hypot(net.res_trafo.p_hv_mw[i], net.res_trafo.q_hv_mvar[i]), math.hypot(net.res_trafo.p_lv_mw[i], net.res_trafo.q_lv_mvar[i]))
+    assert n1.summary(net)["max_trafo_loading"] >= round(s / net.trafo.sn_mva[i] * 100, 1) - 0.05
+    assert abs(n1.trafo_loading(net, i) - s / net.trafo.sn_mva[i] * 100) < 1e-9

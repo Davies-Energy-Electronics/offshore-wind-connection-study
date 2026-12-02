@@ -12,7 +12,7 @@
  },
  "BAL": {
   "result": "PASS",
-  "worst_mw": 3.971861062268545e-09
+  "worst_mw": 4.033365641475939e-09
  },
  "HAND-O1": {
   "result": "FAIL",
@@ -25,9 +25,9 @@
  },
  "HAND-O2": {
   "result": "PASS",
-  "curtailed_mw": 247.7,
+  "curtailed_mw": 249.2,
   "hand_mw": 250.0,
-  "diff_pct": 0.92,
+  "diff_pct": 0.32,
   "note": "Hand value: the remaining 250 MVA transformer at full loading, unity power factor; array charging and losses explain the difference."
  },
  "FAULT-C": {
@@ -39,40 +39,40 @@
     "max3_revC": 15.068764216658037,
     "d_max_pct": 0.0003872834366092093,
     "min2_revB": 6.250000000000009,
-    "min2_revC": 6.250000000000022,
-    "d_min_pct": 2.220446049250313e-13
+    "min2_revC": 6.250000000000008,
+    "d_min_pct": -1.1102230246251565e-14
    },
    "ON220": {
     "max3_revB": 8.75733227377004,
     "max3_revC": 8.757438380318954,
     "d_max_pct": 0.0012116309578980022,
     "min2_revB": 4.7383728845984745,
-    "min2_revC": 4.7383728845985,
-    "d_min_pct": 5.329070518200751e-13
+    "min2_revC": 4.73837288459847,
+    "d_min_pct": -8.881784197001252e-14
    },
    "OSS220": {
     "max3_revB": 7.460010656242018,
     "max3_revC": 7.449647245130834,
     "d_max_pct": -0.13891952154936327,
     "min2_revB": 4.074262882661929,
-    "min2_revC": 4.068520689447804,
-    "d_min_pct": -0.14093821089850023
+    "min2_revC": 4.068520689447775,
+    "d_min_pct": -0.14093821089922187
    },
    "OSS66": {
     "max3_revB": 17.073712222155883,
     "max3_revC": 17.063933540159706,
     "d_max_pct": -0.05727332093302673,
     "min2_revB": 9.044633665721474,
-    "min2_revC": 9.038210346762384,
-    "d_min_pct": -0.07101801130359187
+    "min2_revC": 9.03821034676229,
+    "d_min_pct": -0.07101801130462437
    },
    "S1T8": {
     "max3_revB": 12.71705457368018,
     "max3_revC": 12.733301702895016,
     "d_max_pct": 0.1277585868701303,
     "min2_revB": 6.910275783409562,
-    "min2_revC": 6.916897588695183,
-    "d_min_pct": 0.09582548501927413
+    "min2_revC": 6.9168975886951305,
+    "d_min_pct": 0.09582548501851917
    }
   },
   "note": "LV14 used LV13's cable impedances (decision recorded there). If no busbar moves by more than 2 percent, LV14's grading verdicts stand for revision C."
@@ -84,12 +84,12 @@
     "gen_mw": 400.0,
     "to_grid_mw": 391.002,
     "loss_mw": 8.998,
-    "bal_err_mw": 4.127720387714362e-11,
+    "bal_err_mw": 4.306777157125907e-11,
     "pcc_pu": 0.9902,
     "export_a": 606.6,
     "array_first_a": 712.2,
     "max_line_loading": 82.5,
-    "max_trafo_loading": 83.5,
+    "max_trafo_loading": 82.7,
     "vmax": 1.0,
     "vmin": 0.9627,
     "exceptions": []
@@ -98,12 +98,12 @@
     "gen_mw": 400.0,
     "to_grid_mw": 390.037,
     "loss_mw": 9.963,
-    "bal_err_mw": 4.1189576194256006e-09,
+    "bal_err_mw": 4.026381006383417e-09,
     "pcc_pu": 0.9537,
     "export_a": 706.7,
     "array_first_a": 725.9,
     "max_line_loading": 94.7,
-    "max_trafo_loading": 83.0,
+    "max_trafo_loading": 85.5,
     "vmax": 1.0377,
     "vmin": 0.95,
     "exceptions": []
@@ -112,12 +112,12 @@
     "gen_mw": 400.0,
     "to_grid_mw": 389.653,
     "loss_mw": 10.347,
-    "bal_err_mw": 7.355538400588557e-11,
+    "bal_err_mw": 2.353495176521392e-11,
     "pcc_pu": 1.0246,
     "export_a": 593.7,
     "array_first_a": 794.1,
     "max_line_loading": 92.0,
-    "max_trafo_loading": 95.4,
+    "max_trafo_loading": 97.8,
     "vmax": 1.05,
     "vmin": 0.9175,
     "exceptions": []
@@ -126,12 +126,12 @@
     "gen_mw": 40.0,
     "to_grid_mw": 39.278,
     "loss_mw": 0.722,
-    "bal_err_mw": 3.233735501595447e-11,
+    "bal_err_mw": 1.954059136721753e-11,
     "pcc_pu": 1.0481,
     "export_a": 398.1,
     "array_first_a": 79.6,
     "max_line_loading": 53.4,
-    "max_trafo_loading": 9.1,
+    "max_trafo_loading": 9.7,
     "vmax": 1.0641,
     "vmin": 1.0421,
     "exceptions": []
@@ -146,12 +146,12 @@
     "gen_mw": 400.0,
     "to_grid_mw": 391.808,
     "loss_mw": 8.192,
-    "bal_err_mw": 3.612246501916161e-09,
+    "bal_err_mw": 3.6020146865212155e-09,
     "pcc_pu": 1.0074,
     "export_a": 596.4,
     "array_first_a": 666.9,
     "max_line_loading": 84.4,
-    "max_trafo_loading": 78.6,
+    "max_trafo_loading": 80.7,
     "vmax": 1.0523,
     "vmin": 1.0,
     "exceptions": []
@@ -160,12 +160,12 @@
     "gen_mw": 400.0,
     "to_grid_mw": 390.084,
     "loss_mw": 9.916,
-    "bal_err_mw": 4.785327689660335e-11,
+    "bal_err_mw": 5.95985483187178e-11,
     "pcc_pu": 0.97,
     "export_a": 699.2,
     "array_first_a": 686.4,
     "max_line_loading": 93.7,
-    "max_trafo_loading": 87.5,
+    "max_trafo_loading": 89.8,
     "vmax": 1.0979,
     "vmin": 0.95,
     "exceptions": []
@@ -174,12 +174,12 @@
     "gen_mw": 400.0,
     "to_grid_mw": 391.688,
     "loss_mw": 8.312,
-    "bal_err_mw": 1.3038459201197838e-11,
+    "bal_err_mw": 1.1690204360093048e-11,
     "pcc_pu": 1.0434,
     "export_a": 546.6,
     "array_first_a": 731.3,
     "max_line_loading": 92.5,
-    "max_trafo_loading": 83.3,
+    "max_trafo_loading": 85.9,
     "vmax": 1.05,
     "vmin": 0.9951,
     "exceptions": []
@@ -188,12 +188,12 @@
     "gen_mw": 40.0,
     "to_grid_mw": 38.893,
     "loss_mw": 1.107,
-    "bal_err_mw": 5.381628476186506e-11,
+    "bal_err_mw": 1.7404300223233804e-11,
     "pcc_pu": 1.0648,
     "export_a": 418.7,
     "array_first_a": 75.8,
     "max_line_loading": 56.1,
-    "max_trafo_loading": 30.0,
+    "max_trafo_loading": 33.2,
     "vmax": 1.128,
     "vmin": 1.05,
     "exceptions": [

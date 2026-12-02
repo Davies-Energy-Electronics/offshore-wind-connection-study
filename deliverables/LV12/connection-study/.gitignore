@@ -1,0 +1,5 @@
+data/case9.m
+data/case14.m
+__pycache__/
+.pytest_cache/
+*.pyc
