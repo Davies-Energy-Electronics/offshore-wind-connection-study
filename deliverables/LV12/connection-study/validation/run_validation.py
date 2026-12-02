@@ -133,9 +133,9 @@ def published_9_table(case, r):
     vm = worst([r["vm"][i] for i, n in enumerate(nums) if n in pub], [pub[n][0] for n in nums if n in pub])
     va = worst([r["va_deg"][i] for i, n in enumerate(nums) if n in pub], [pub[n][1] for n in nums if n in pub])
     return [{"check": "C9-PUB-VM", "case": "case9", "quantity": "bus voltage magnitude", "max_abs_deviation": vm, "unit": "pu",
-             "tolerance": 0.001, "verdict": "PASS" if vm <= 0.001 else "FAIL", "detail": str(p)},
+             "tolerance": 0.001, "verdict": "PASS" if vm <= 0.001 else "FAIL", "detail": p.relative_to(ROOT.parent.parent.parent).as_posix()},
             {"check": "C9-PUB-VA", "case": "case9", "quantity": "bus voltage angle", "max_abs_deviation": va, "unit": "degree",
-             "tolerance": 0.05, "verdict": "PASS" if va <= 0.05 else "FAIL", "detail": str(p)}]
+             "tolerance": 0.05, "verdict": "PASS" if va <= 0.05 else "FAIL", "detail": p.relative_to(ROOT.parent.parent.parent).as_posix()}]
 
 
 def cross_checks(name, r, ind, out):

@@ -74,7 +74,7 @@ R1 has no downstream relay in this study, so its TMS of 0.100 is a design choice
 - Cable rating: re-derived step by step in a separate worked-example script and in the test file, 0.5 percent tolerance [test: deliverables/LV14/connection-study/tests/test_lv14.py].
 - Fault levels: pandapower against a numpy impedance-matrix calculation, tolerance 0.1 percent [test: deliverables/LV14/connection-study/tests/test_lv14.py].
 - Grading: operating times and margins recomputed from the saved settings [test: deliverables/LV14/connection-study/tests/test_lv14.py].
-- Tests: all passed, from a clean shell with `./run_all.sh` [calc: deliverables/LV14/connection-study/results/tests.txt]. Same author throughout: no second agent has reviewed it.
+- Tests: all passed, from a clean shell with `./run_all.sh` [calc: deliverables/LV14/connection-study/results/tests.txt]. Same author throughout; independent check and second read below.
 
 ## Findings
 - **Ordering fault at the minimum fault.** For a two-phase fault at the end of a string with the grid at 5000 MVA, R3 would take 6.19 s and R4 4.43 s, so the onshore transformer relay would trip before the export circuit relay [calc: deliverables/LV14/connection-study/results/grading.txt]. This check was added after seeing the chart; it is not in the rules written in advance, which pass. Setting R4 to TMS 0.35 restores at least 0.30 s margin at every minimum fault (R4 at 6.89 s) but slows R4 at the maximum fault (3.9 s for an offshore 66 kV busbar fault, against 1.55 s) [calc: deliverables/LV14/connection-study/results/grading.txt]. Whether a 3.9 s backup time is acceptable is not settled here.
@@ -105,8 +105,11 @@ Work the export cable rating on paper from `results/worked_example.txt` (10 line
 ## Gate
 - Kind: calc
 - Prepared: Claude Code (lev-portfolio), 22 October 2026, criteria first in commit 014f7e6
-- Checked: 9 tests passed (`python3 -m pytest -q` in `connection-study/`), independent impedance-matrix fault check, hand-formula rating check; no second agent has reviewed it
-- Approved: pending Jack
+- Checked: 9 tests passed (`python3 -m pytest -q` in `connection-study/`), independent impedance-matrix fault check, hand-formula rating check, independent_check/check.py (27 October 2026) and LV-CHECK second read, rtu-measurement, 4 November 2026, deliverables/LV-CHECK/report.md
+- Approved: Jack Davies, 2026-11-04, after LV-CHECK and its corrections (PR #257), as recorded in the HQ task note of that date
+
+## Scope note, 4 November 2026 (LV-CHECK)
+The task named cable sizing by the IEC 60287 method. No standard was read, so these are design estimates from general-knowledge formulas, not IEC 60287 ratings. That part of the desired result is not met.
 
 ## Independent check, 27 October 2026 (Claude, not the LV14 author)
 `independent_check/check.py` re-derives the hand-check numbers from the inputs stated in this file, without importing or reading the LV14 model code. All twelve values agree [calc: deliverables/LV14/independent_check/check.py]:
